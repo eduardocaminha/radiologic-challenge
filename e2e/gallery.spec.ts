@@ -133,3 +133,24 @@ test("gallery mantém a ficha legível em 1280 px", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Galeria Viewer" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Non-clinical use" })).toBeVisible();
 });
+
+test("ficha quebra nome de 60 caracteres sem espaço", async ({ page }) => {
+  const { url, secretKey } = localEnv();
+  const admin = createClient(url, secretKey, { auth: { autoRefreshToken: false, persistSession: false } });
+  const longId = "55555555-5555-4555-8555-555555555556";
+  const longName = "Radiologiacomputacionalavancadaparatomografiaeressonancia60x";
+  const { data: base, error: readError } = await admin.from("submissions").select("*").eq("id", viewerId).single();
+  if (readError) throw readError;
+  const inserted = await admin.from("submissions").insert({ ...base, id: longId, slug: "nome-longo", name: longName, github_issue_number: null, created_at: undefined, updated_at: undefined });
+  if (inserted.error) throw inserted.error;
+  try {
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/pt/v/nome-longo");
+      await expect(page.getByRole("heading", { level: 1, name: longName })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    }
+  } finally {
+    await admin.from("submissions").delete().eq("id", longId);
+  }
+});

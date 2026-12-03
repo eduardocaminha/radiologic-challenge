@@ -72,7 +72,7 @@ function SubmissionItem({ locale, dictionary, submission, transitionAction, dele
     <article className="flex flex-col gap-3 border-b border-border py-5 first:border-t">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="font-medium">{submission.name ?? dictionary.submission.title}</h2>
+          <h2 className="font-medium wrap-anywhere">{submission.name ?? dictionary.submission.title}</h2>
           <p className={cn("text-label-md", STATUS_TONE[submission.status])}>{dictionary.submission.status[submission.status]}</p>
           {submission.status === "draft" ? <p className="text-sm text-muted-foreground">{dictionary.submission.incomplete}</p> : null}
         </div>

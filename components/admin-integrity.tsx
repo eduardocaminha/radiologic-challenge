@@ -25,7 +25,7 @@ function IntegrityAction({ account, action }: { account: VoteIntegrityAccount; a
         <Textarea name="reason" required maxLength={500} rows={2} placeholder="O autor do projeto recebe este texto por e-mail" />
       </label>
       <Button type="submit" variant="destructive" disabled={pending}>
-        {pending ? "Aplicando..." : action === "void" ? "Anular votos" : "Banir conta"}
+        {pending ? "Aplicando…" : action === "void" ? "Anular votos" : "Banir conta"}
       </Button>
       {state.message ? <p role={state.ok ? "status" : "alert"} className={`basis-full text-sm ${state.ok ? "text-muted-foreground" : "text-destructive"}`}>{state.message}</p> : null}
     </form>
@@ -52,7 +52,7 @@ function IntegrityCard({ item }: { item: AdminIntegrityReport }) {
     <article className="flex flex-col gap-5 rounded-2xl bg-surface p-5 sm:p-7">
       <div>
         <p className="text-sm text-muted-foreground">{item.submission.status === "removed" ? "Viewer removido" : "Viewer publicado"}</p>
-        <h3 className="mt-1 text-title-lg">{item.submission.name ?? "Viewer sem nome"}</h3>
+        <h3 className="mt-1 text-title-lg wrap-anywhere">{item.submission.name ?? "Viewer sem nome"}</h3>
       </div>
       <dl className="grid gap-4 sm:grid-cols-3">
         <div><dt className="text-xs text-muted-foreground">Total de votos</dt><dd className="mt-1 text-title-md">{item.report.total_votes}</dd></div>
