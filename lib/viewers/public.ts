@@ -1,5 +1,4 @@
 import { createClient } from "@supabase/supabase-js";
-import { createScreenshotSignedUrls } from "@/lib/storage/server";
 import { viewerRecency, type ViewerRecency } from "@/lib/viewers/recency";
 import { hasSupabaseConfig } from "@/lib/supabase/config";
 
@@ -83,6 +82,11 @@ function aiTools(value: unknown): PublicViewer["ai_tools"] {
   return tools.length > 0 ? tools : null;
 }
 
+// URL estável no próprio site: a assinatura nasce em /api/screenshots/[slug]/[id] a cada pedido.
+export function publicScreenshotUrl(slug: string, id: string) {
+  return `/api/screenshots/${encodeURIComponent(slug)}/${encodeURIComponent(id)}`;
+}
+
 export async function getPublicViewers(): Promise<PublicViewer[]> {
   if (!hasSupabaseConfig()) return [];
 
@@ -110,13 +114,6 @@ export async function getPublicViewers(): Promise<PublicViewer[]> {
   }));
 
   const validRows = rows.filter((row): row is NonNullable<typeof row> => row !== null);
-  const paths = validRows.flatMap((row) => row.screenshots.map((screenshot) => screenshot.path));
-  let signedUrls: ReadonlyMap<string | null, string | null> = new Map();
-  try {
-    signedUrls = await createScreenshotSignedUrls(paths);
-  } catch {
-    // A missing secret key should not make the public text-only page unavailable.
-  }
 
   const now = Date.now();
   return validRows.map(({ submission, rank, screenshots }) => ({
@@ -127,7 +124,7 @@ export async function getPublicViewers(): Promise<PublicViewer[]> {
     month_votes: numberValue(rank.month_votes),
     screenshots: screenshots.map((screenshot) => ({
       ...screenshot,
-      url: signedUrls.get(screenshot.path) ?? null,
+      url: publicScreenshotUrl(submission.slug, screenshot.id),
     })),
   }));
 }

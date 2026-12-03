@@ -78,6 +78,20 @@ test("gallery mostra a imagem do card ao carregar e ao recarregar com cache", as
   await expect(image).toHaveCSS("opacity", "1");
 });
 
+test("imagem pública assina na hora, mesmo com a página em cache", async ({ page, request }) => {
+  await page.goto("/pt");
+  const src = await page.getByRole("link", { name: "Galeria Viewer" }).locator("img").getAttribute("src");
+  expect(src).toMatch(/^\/api\/screenshots\/galeria-viewer\/[0-9a-f-]{36}$/);
+
+  const redirect = await request.get(src!, { maxRedirects: 0 });
+  expect(redirect.status()).toBe(302);
+  expect(redirect.headers()["location"]).toContain("/storage/v1/object/sign/screenshots/");
+  expect(redirect.headers()["cache-control"]).toContain("s-maxage=300");
+
+  const missing = await request.get("/api/screenshots/galeria-viewer/00000000-0000-4000-8000-000000000000", { maxRedirects: 0 });
+  expect(missing.status()).toBe(404);
+});
+
 test("gallery guarda a ordenação na URL", async ({ page }) => {
   await page.goto("/pt?sort=recent");
   await expect(page.getByRole("button", { name: "Recentes" })).toHaveAttribute("aria-pressed", "true");

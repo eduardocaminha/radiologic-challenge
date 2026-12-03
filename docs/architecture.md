@@ -25,6 +25,7 @@ Aprovada pelo dono em 2026-10-03. Mudança de decisão passa por ele.
 | `/[locale]/rules`, `/privacy`, `/kit` | Páginas estáticas | estática |
 | `/admin` | Moderação e integridade do voto, só `admins` | dinâmica |
 | `/auth/callback` | Troca do código OAuth | dinâmica |
+| `GET /api/screenshots/[slug]/[id]` | Assina a imagem aprovada na hora e redireciona, com 5 minutos de CDN | dinâmica |
 | `POST /api/intake/github` | Intake assinado do Issue Form | dinâmica |
 | `GET /api/cron/digest` | E-mail diário de pendências | dinâmica |
 
@@ -51,7 +52,7 @@ Transições válidas: `draft` para `pending` (envio pelo dono, com ficha comple
 
 `id uuid`, `submission_id` (FK, `on delete cascade`), `path text` (objeto no Storage), `status` em (`pending`, `approved`, `rejected`), `position int`, `created_at`. Até 5 por submissão, limite aplicado no banco. Só imagem `approved` aparece em página pública.
 
-Storage: bucket privado `screenshots`, objeto em `{uid}/{submission_id}/{uuid}.{ext}`, MIME `image/png`, `image/jpeg` ou `image/webp`, até 2 MB, sem policy de listagem, `cacheControl` curto. Excluir a linha remove o objeto.
+Storage: bucket privado `screenshots`, objeto em `{uid}/{submission_id}/{uuid}.{ext}`, MIME `image/png`, `image/jpeg` ou `image/webp`, até 2 MB, sem policy de listagem, `cacheControl` curto. Excluir a linha remove o objeto. Página pública não leva URL assinada no HTML, porque o cache pode servir a página depois de a assinatura vencer: a imagem aponta para `/api/screenshots/[slug]/[id]`, que assina no pedido.
 
 ### `votes`
 
