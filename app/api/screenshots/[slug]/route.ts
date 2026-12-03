@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { createScreenshotSignedUrls } from "@/lib/storage/server";
+import { publicScreenshotUrl } from "@/lib/viewers/public";
 
 export const revalidate = 60;
 
@@ -23,11 +23,10 @@ export async function GET(
   if (result.error) return Response.json({ error: "Screenshots not found" }, { status: 404 });
 
   const screenshots = (result.data ?? []) as PublicScreenshot[];
-  const signedUrls = await createScreenshotSignedUrls(screenshots.map((screenshot) => screenshot.path));
   return Response.json({
     screenshots: screenshots.map((screenshot) => ({
       ...screenshot,
-      url: signedUrls.get(screenshot.path),
+      url: publicScreenshotUrl(slug, screenshot.id),
     })),
   });
 }
