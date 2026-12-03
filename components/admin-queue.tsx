@@ -67,7 +67,7 @@ function ActionForm({
         </label>
       ) : null}
       <Button type="submit" name="action" value={action} variant={action === "approve" || action === "restore" ? "default" : "outline"} disabled={pending}>
-        {pending ? "Aplicando..." : label}
+        {pending ? "Aplicando…" : label}
       </Button>
       {state.message ? <p role={state.ok ? "status" : "alert"} className={`basis-full text-sm ${state.ok ? "text-muted-foreground" : "text-destructive"}`}>{state.message}</p> : null}
     </form>
@@ -155,7 +155,7 @@ function ScreenshotItem({ screenshot, slug }: { screenshot: AdminScreenshot; slu
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-words text-sm">{children}</dd></div>;
+  return <div className="min-w-0"><dt className="text-xs text-muted-foreground">{label}</dt><dd className="mt-1 break-words text-sm">{children}</dd></div>;
 }
 
 function LinkField({ label, href }: { label: string; href: string | null }) {
@@ -185,7 +185,7 @@ function SubmissionRecord({ submission }: { submission: AdminSubmission }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm text-muted-foreground">{submission.status === "pending" ? "Submissão pendente" : submission.status === "approved" ? "Viewer publicado" : submission.status === "rejected" ? "Viewer rejeitado" : "Viewer removido"}</p>
-          <h2 className="mt-1 text-title-lg">{submission.name ?? "Viewer sem nome"}</h2>
+          <h2 className="mt-1 text-title-lg wrap-anywhere">{submission.name ?? "Viewer sem nome"}</h2>
           <p className="mt-1 text-sm text-muted-foreground">Recebida em {date(submission.created_at)}</p>
         </div>
         <div className="flex flex-col items-start gap-3">

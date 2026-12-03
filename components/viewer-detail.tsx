@@ -31,7 +31,7 @@ export function ViewerDetail({ locale, dictionary, viewer }: { locale: Locale; d
       </Button>
       <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex max-w-3xl flex-col gap-3">
-          <h1 className="text-display-sm text-balance sm:text-display-md">{viewer.name}</h1>
+          <h1 className="text-display-sm text-balance wrap-anywhere sm:text-display-md">{viewer.name}</h1>
           {byline ? <p className="text-sm text-muted-foreground">{byline}</p> : null}
           {viewer.workflow_parts?.length ? <p className="text-sm">{viewer.workflow_parts.map((part) => dictionary.submission.part[part] ?? part).join(" · ")}</p> : null}
         </div>

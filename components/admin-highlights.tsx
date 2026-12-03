@@ -27,7 +27,7 @@ export function AdminHighlights() {
           <span>Confirmo que quero substituir o snapshot deste mês.</span>
         </label>
         <Button type="submit" disabled={pending} className="w-fit">
-          {pending ? "Recalculando..." : "Recalcular snapshot"}
+          {pending ? "Recalculando…" : "Recalcular snapshot"}
         </Button>
         {state.message ? <p role={state.ok ? "status" : "alert"} className={`text-sm ${state.ok ? "text-muted-foreground" : "text-destructive"}`}>{state.message}</p> : null}
       </form>
